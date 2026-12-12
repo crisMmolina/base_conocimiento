@@ -12,6 +12,6 @@ Es la primera objeción que va a hacer cualquiera. Nuestra respuesta, en capas:
 4. **Sensor en la cámara (visión).** Un acelerómetro/giroscopio barato en el nodo registra el movimiento de la cámara para restarlo. Ya existen prototipos de investigación así.
 5. **Separación por frecuencias.** El poste de la cámara vibra a su propia frecuencia; si aparece igual en los puntos fijos y en el edificio, se identifica y descarta.
 
-**En el prototipo del domingo están implementadas la 2 y la 3** ([[codigo-vibra]]). Prueba sintética: con la cámara moviéndose más que el edificio, la medición cruda marca la frecuencia de la cámara (1.3 Hz) y la compensada recupera la del edificio (4.2 Hz).
+**En el prototipo del domingo están implementadas la 2 y la 3** ([[estado-prototipo]]). Prueba sintética: con la cámara moviéndose más que el edificio, la medición cruda marca la frecuencia de la cámara (1.3 Hz) y la compensada recupera la del edificio (4.2 Hz).
 
 Momento de demo asociado: [[demo-tripie]]. En la maqueta, los puntos de referencia van fuera de la base deslizante ([[maqueta-medicion]]).

@@ -19,14 +19,14 @@ Cada nota lleva frontmatter:
 ```
 ---
 titulo: Mesa de sismo
-tipo: maqueta        # proyecto, contexto, concepto, ciencia, principio, sistema, codigo, demo, idea, maqueta, recurso, propuesta, vision, pregunta, plan, mensaje
+tipo: maqueta        # proyecto, contexto, concepto, ciencia, principio, sistema, demo, idea, maqueta, recurso, propuesta, vision, pregunta, plan, mensaje
 estado: propuesta    # abierto, propuesta, decidido, probado, pendiente, referencia
 tags: [maqueta, motor]
 ---
 ```
 - Info nueva → crea una nota nueva y **enlázala** desde las notas relacionadas (sin enlaces queda aislada en el mapa). Un `[[slug]]` a una nota que aún no existe aparece en el mapa como estrella punteada «por escribir».
 - Decisiones: cambia el `estado` de la nota (p. ej. `abierto` → `decidido`) y escribe qué se decidió. Las preguntas abiertas son notas `tipo: pregunta`.
-- Estado del código: notas `tipo: codigo` (`codigo-vibra`, `codigo-node-py`, `codigo-web-hackaton`).
+- **La base es de la idea, no del código.** Nada de nombres de funciones, archivos, tablas o librerías en `notas/`; el avance se cuenta en lenguaje llano en `estado-prototipo`. Los detalles técnicos se quedan en `codigo/` (comentarios y docstrings).
 - `codigo/`: código de referencia. `interfaz/`: el mapa visual de las notas.
 
 ## Interfaz (mapa estelar)

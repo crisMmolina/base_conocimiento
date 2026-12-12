@@ -12,8 +12,8 @@ tags: [plan, equipo, calendario]
 
 ## Equipo (5) — propuesta de roles
 1. **Maqueta (2):** compra, armado, calibración de frecuencia, validación con phyphox → [[maqueta-edificio]], [[validacion-phyphox]].
-2. **Jetson (1):** cámara, seguimiento, compensación, FFT, envío a Supabase, vista en vivo → [[codigo-node-py]].
-3. **Plataforma (1):** Supabase, mapa, fichas, Edge Function con Claude, informe → [[plataforma-web]].
+2. **Jetson (1):** cámara, medición, compensación, envío al mapa, vista en vivo → [[nodo-jetson]].
+3. **Plataforma (1):** mapa, fichas, diagnóstico e informe con Claude → [[plataforma-web]].
 4. **Narrativa (1):** slides, guion, datos del 19S, propuesta al gobierno, ensayos → [[demo-guion]].
 
-Sin confirmar: [[pregunta-equipo]]. Plan B: [[demo-plan-b]].
+Sin confirmar: [[pregunta-equipo]]. Avance: [[estado-prototipo]]. Plan B: [[demo-plan-b]].

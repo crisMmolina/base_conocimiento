@@ -16,8 +16,8 @@ tags: [inicio, pitch]
 
 ## Mapa de la base
 - Por qué: [[problema-19s]] → [[solucion]] → [[frecuencia-natural]]
-- Cómo: [[arquitectura]] ([[nodo-jetson]], [[plataforma-web]], [[diagnostico-claude]]) y el reto [[camara-tiembla]]
-- Código: [[codigo-vibra]], [[codigo-node-py]], [[codigo-web-hackaton]]
+- Cómo: [[arquitectura]] ([[nodo-jetson]], [[plataforma-web]]) y el reto [[camara-tiembla]]
+- Avance: [[estado-prototipo]]
 - Demo: [[demo-guion]], [[demo-con-maqueta]], [[demo-plan-b]], [[maqueta-edificio]], [[mesa-de-sismo]]
 - Decisiones: [[forma-prototipo]], [[simulador-sismos]] y las preguntas abiertas ([[pregunta-simulador]], [[pregunta-equipo]], [[pregunta-proyector]], [[pregunta-maqueta]])
 - Futuro: [[vision]], [[propuesta-gobierno]], con honestidad: [[limites]]

@@ -10,4 +10,4 @@ tags: [ciencia, FFT]
 - Medirlo con video ya está validado en investigación: el MIT publicó métodos donde cada pixel funciona como sensor, y estudios en mesa vibratoria muestran que la caída de frecuencia medida por video se asocia con el daño acumulado.
 - **Lo nuevo:** nadie lo ha convertido en una herramienta para una ciudad.
 
-En código: `dominant_frequency()` en [[codigo-vibra]]. El obstáculo práctico: [[camara-tiembla]].
+El obstáculo práctico: [[camara-tiembla]].
