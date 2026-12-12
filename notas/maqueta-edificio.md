@@ -12,4 +12,4 @@ tags: [maqueta, materiales]
 - **Peso:** monedas pegadas en los pisos para ajustar la frecuencia. Objetivo **~2–3 Hz** (rango del motor TT). Muy rápido → más peso / columnas más largas; muy lento o inestable → columnas más cortas.
 - **Daño repetible:** 2 abatelenguas como diagonales en cruz en un piso (sano = con diagonales; quitarlas = baja la frecuencia).
 
-Materiales baratos propuestos en general: cartón gris o MDF delgado, reglas de plástico o segueta, monedas como peso, silicón. Ver [[lista-compras]], [[mesa-de-sismo]].
+Materiales baratos propuestos en general: cartón gris o MDF delgado, reglas de plástico o segueta, monedas como peso, silicón. Ver [[lista-compras]], [[mesa-de-sismo]]. Alternativa más nueva: [[torre-palitos]] de palitos de paleta.

@@ -8,7 +8,7 @@ tags: [maqueta, motor]
 1. Sin motor: golpecito para medir, empujar la base a mano para el "sismo".
 2. Motor amarillo TT con cargador USB 5 V + biela (velocidad fija). **Propuesta actual como "lo más fácil que funciona".**
 3. Arduino + L298N + potenciómetro + botón (velocidad variable, resonancia, sismo irregular) → [[arduino-l298n]].
-4. Servo SG90 (fácil pero débil).
+4. Servo SG90 (fácil pero débil). Con un servo más fuerte (MG996R) es la propuesta de [[mesa-servo]] para la [[torre-palitos]].
 
 El motor plateado sin reductor no sirve para biela (gira demasiado rápido).
 

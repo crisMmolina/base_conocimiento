@@ -13,4 +13,4 @@ Propuesta nueva 🚬🚬🚬🚬🚬. Inspirada en una demo de "¿qué pasaría 
 - **Hardware:** aquí sí entra el [[arduino-l298n]] (la Jetson le manda por serial intensidad, duración y patrón). El motor directo al cargador no alcanza (solo on/off).
 - **Viabilidad para el domingo:** comando → parámetros (fácil); Arduino por intensidad/duración (fácil); mapa 3D con ondas y zonas (lo más pesado, acotar); vuelos de cámara con subtítulos (extra si sobra tiempo).
 
-Pregunta asociada: [[pregunta-simulador]].
+Investigación a fondo: [[simulacion-sismo-cdmx]]. Pregunta asociada: [[pregunta-simulador]].

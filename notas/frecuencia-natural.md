@@ -10,4 +10,4 @@ tags: [ciencia, FFT]
 - Medirlo con video ya está validado en investigación: el MIT publicó métodos donde cada pixel funciona como sensor, y estudios en mesa vibratoria muestran que la caída de frecuencia medida por video se asocia con el daño acumulado.
 - **Lo nuevo:** nadie lo ha convertido en una herramienta para una ciudad.
 
-El obstáculo práctico: [[camara-tiembla]].
+Por qué un sismo daña más a unos edificios que a otros: [[resonancia-edificios]]. El obstáculo práctico: [[camara-tiembla]].

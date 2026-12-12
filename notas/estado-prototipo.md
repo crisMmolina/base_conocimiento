@@ -14,4 +14,5 @@ Qué tenemos y qué falta, a nivel de idea.
 - Que el [[nodo-jetson]] mida en vivo con la cámara real y mande los resultados al mapa.
 - Probarlo en la Jetson Nano real.
 - Que la [[plataforma-web]] muestre la ficha completa de cada edificio y el informe para Protección Civil.
+- Si se usa la [[mesa-servo]]: programar el Arduino para mover el servo con amplitud y frecuencia ajustables, leer el acelerómetro y conectarse con la app del mapa.
 - Probar todo junto, de la cámara al mapa, antes del [[plan-domingo]].

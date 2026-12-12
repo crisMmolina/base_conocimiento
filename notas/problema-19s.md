@@ -8,4 +8,4 @@ tags: [problema, 19S]
 - El monitoreo estructural actual usa **sensores pegados al edificio** (acelerómetros): caros, difíciles de instalar y mantener. Casi ningún edificio de la ciudad los tiene.
 - Mientras tanto, la CDMX ya tiene **miles de cámaras** (C5) grabando la ciudad 24/7.
 
-Respuesta: [[solucion]]. Es el gancho del [[demo-guion]].
+Datos de 1985 y 2017: [[sismos-referencia]]. Respuesta: [[solucion]]. Es el gancho del [[demo-guion]].

@@ -20,14 +20,15 @@ Cada nota lleva frontmatter:
 ---
 titulo: Mesa de sismo
 tipo: maqueta        # proyecto, contexto, concepto, ciencia, principio, sistema, demo, idea, maqueta, recurso, propuesta, vision, pregunta, plan, mensaje
-estado: propuesta    # abierto, propuesta, decidido, probado, pendiente, referencia
+estado: propuesta    # abierto, propuesta, decidido, probado, pendiente, referencia, descartado
 tags: [maqueta, motor]
 ---
 ```
 - Info nueva → crea una nota nueva y **enlázala** desde las notas relacionadas (sin enlaces queda aislada en el mapa). Un `[[slug]]` a una nota que aún no existe aparece en el mapa como estrella punteada «por escribir».
 - Decisiones: cambia el `estado` de la nota (p. ej. `abierto` → `decidido`) y escribe qué se decidió. Las preguntas abiertas son notas `tipo: pregunta`.
 - **La base es de la idea, no del código.** Nada de nombres de funciones, archivos, tablas o librerías en `notas/`; el avance se cuenta en lenguaje llano en `estado-prototipo`.
-- Este repo no tiene código del proyecto: solo `notas/` y `interfaz/` (el mapa visual de las notas). El código de referencia que hubo (`codigo/`) se quitó; sigue en el historial de git (commit `38f6cf3`) por si se necesita.
+- `fuentes/`: documentos originales que llegan (investigaciones, resúmenes) guardados tal cual. Su contenido se reparte en notas atómicas que terminan con un enlace «Fuente:» al original; no edites las fuentes, edita las notas.
+- Este repo no tiene código del proyecto: solo `notas/`, `fuentes/` e `interfaz/` (el mapa visual de las notas). El código de referencia que hubo (`codigo/`) se quitó; sigue en el historial de git (commit `38f6cf3`) por si se necesita.
 
 ## Interfaz (mapa estelar)
 **En vivo:** https://crismmolina.github.io/base_conocimiento/interfaz/ (enlace directo a una nota: `…/interfaz/#slug`). Está hospedada en GitHub Pages del fork `crisMmolina/base_conocimiento`, porque el repo principal no tiene Pages activado; las notas siempre se leen del repo principal. Si cambias `interfaz/index.html`, sincroniza el fork (`gh repo sync crisMmolina/base_conocimiento`) o pídele a devmoraless que active Pages en el principal.
