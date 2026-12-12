@@ -79,9 +79,7 @@ canvas.drag{cursor:grabbing}
 {
 // ---------------------------------------------------------------- config
 const DEF_REPO = "devmoraless/base_conocimiento", BRANCH = "main", DIR = "notas/";
-let REPO = DEF_REPO;
-const m = location.hostname.match(/^([\w-]+)\.github\.io$/);
-if (m && location.pathname.split("/")[1]) REPO = m[1] + "/" + location.pathname.split("/")[1];
+const REPO = DEF_REPO;              // siempre lee del repo principal, aunque la página esté hospedada en un fork
 const LOCAL = /^(localhost|127\.0\.0\.1|\[::1\])$/.test(location.hostname) || location.protocol === "file:";
 const POLL = LOCAL ? 3000 : 60000;
 
