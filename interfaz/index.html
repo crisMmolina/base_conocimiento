@@ -1,0 +1,438 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Pulso Urbano · base de conocimiento</title>
+<meta name="description" content="Mapa estelar interactivo de la base de conocimiento de Pulso Urbano: cada nota es una estrella y sus enlaces forman constelaciones. Se actualiza en vivo desde GitHub.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;600&family=Inter:wght@400;600;700&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#07080c;--ink:#e8ecf5;--dim:#8a93a8;--line:rgba(200,210,225,.14);--panel:rgba(14,17,24,.88);--acc:#a9bfd0}
+*{box-sizing:border-box;min-width:0}
+html,body{margin:0;height:100%;background:var(--bg);color:var(--ink);font:15px/1.55 Inter,system-ui,sans-serif;overflow:hidden}
+canvas{position:fixed;inset:0;display:block;cursor:grab}
+canvas.drag{cursor:grabbing}
+.mono{font-family:"JetBrains Mono",ui-monospace,monospace}
+#top{position:fixed;top:14px;left:14px;right:14px;display:flex;gap:10px;align-items:flex-start;flex-wrap:wrap;pointer-events:none;z-index:2}
+#top>*{pointer-events:auto}
+#brand{background:var(--panel);border:1px solid var(--line);border-radius:10px;padding:10px 14px;backdrop-filter:blur(8px)}
+#brand h1{margin:0;font-size:18px;line-height:1.1;letter-spacing:.2px}
+#brand p{margin:2px 0 0;color:var(--dim);font-size:12px}
+#search{background:var(--panel);border:1px solid var(--line);color:var(--ink);border-radius:10px;padding:0 14px;height:44px;font:16px Inter,sans-serif;width:min(320px,100%);outline:none;backdrop-filter:blur(8px)}
+#search:focus{border-color:var(--acc)}
+#chips{display:flex;flex-wrap:wrap;gap:6px;max-width:100%}
+.chip{background:rgba(10,16,34,.7);border:1px solid var(--line);color:var(--ink);border-radius:8px;padding:6px 10px;font:12px "JetBrains Mono",monospace;cursor:pointer;display:flex;gap:6px;align-items:center;min-height:32px}
+.chip i{width:8px;height:8px;border-radius:50%;display:inline-block;}
+.chip.off{opacity:.35}
+.chip:focus-visible,button:focus-visible,a:focus-visible{outline:2px solid var(--acc);outline-offset:2px}
+#status{position:fixed;left:14px;bottom:14px;background:var(--panel);border:1px solid var(--line);border-radius:10px;padding:8px 12px;font:12px "JetBrains Mono",monospace;color:var(--dim);z-index:2;display:flex;gap:8px;align-items:center;max-width:calc(100% - 28px)}
+#status b{width:8px;height:8px;border-radius:50%;background:#9fbfa4;flex:none}
+#status.err b{background:#c98e8e}
+#status.wait b{background:#cfb37e}
+#toast{position:fixed;left:50%;top:80px;transform:translateX(-50%);background:var(--panel);border:1px solid var(--acc);border-radius:10px;padding:10px 16px;font:13px "JetBrains Mono",monospace;z-index:4;opacity:0;transition:opacity .4s;pointer-events:none}
+#toast.on{opacity:1}
+#panel{position:fixed;top:0;right:0;bottom:0;width:min(480px,100%);background:var(--panel);border-left:1px solid var(--line);backdrop-filter:blur(14px);transform:translateX(100%);transition:transform .3s ease;z-index:3;display:flex;flex-direction:column}
+#panel.on{transform:none}
+#phead{padding:18px 20px 12px;border-bottom:1px solid var(--line)}
+#phead h2{margin:8px 0 0;font-size:24px;line-height:1.15}
+#close{position:absolute;top:10px;right:10px;width:44px;height:44px;border-radius:8px;border:1px solid var(--line);background:transparent;color:var(--ink);font-size:20px;cursor:pointer}
+.badges{display:flex;gap:6px;flex-wrap:wrap;padding-right:48px}
+.badge{font:11px "JetBrains Mono",monospace;padding:3px 8px;border-radius:6px;border:1px solid currentColor}
+#pbody{padding:16px 20px 30px;overflow-y:auto;flex:1}
+#pbody h1,#pbody h2,#pbody h3{font-size:16px;margin:20px 0 6px}
+#pbody p,#pbody li{color:#d3d9e6}
+#pbody ul,#pbody ol{padding-left:20px}
+#pbody blockquote{margin:10px 0;padding:6px 12px;border-left:3px solid var(--acc);color:#c5d4ff;background:rgba(169,191,208,.06)}
+#pbody code{font:13px "JetBrains Mono",monospace;background:rgba(255,255,255,.06);padding:1px 5px;border-radius:4px;overflow-wrap:anywhere}
+#pbody pre{background:rgba(0,0,0,.4);border:1px solid var(--line);border-radius:8px;padding:10px;overflow-x:auto}
+#pbody pre code{background:none;padding:0}
+#pbody table{border-collapse:collapse;width:100%;font-size:13px;margin:8px 0}
+#pbody td,#pbody th{border:1px solid var(--line);padding:6px 8px;text-align:left;vertical-align:top}
+#pbody a{color:var(--acc)}
+#pbody a.wl{text-decoration:none;border-bottom:1px dashed var(--acc);cursor:pointer}
+#pbody a.wl.ghost{color:var(--dim);border-color:var(--dim)}
+.rel{margin-top:22px;border-top:1px solid var(--line);padding-top:12px}
+.rel h4{margin:0 0 8px;font:12px "JetBrains Mono",monospace;color:var(--dim);font-weight:400}
+.rel .list{display:flex;flex-wrap:wrap;gap:6px}
+.rel button{background:rgba(255,255,255,.04);border:1px solid var(--line);color:var(--ink);border-radius:6px;padding:6px 10px;font:12px "JetBrains Mono",monospace;cursor:pointer;min-height:32px}
+.edit{display:inline-block;margin-top:18px;font:12px "JetBrains Mono",monospace}
+#help{position:fixed;right:14px;bottom:14px;font:11px "JetBrains Mono",monospace;color:var(--dim);z-index:1;text-align:right}
+@media(max-width:600px){#help{display:none}#brand p{display:none}}
+</style>
+</head>
+<body>
+<canvas id="c" aria-label="Mapa de notas"></canvas>
+<div id="top">
+  <div id="brand"><h1>Pulso Urbano</h1><p>Base de conocimiento · cada estrella es una nota</p></div>
+  <input id="search" type="search" placeholder="Buscar nota…  ( / )" aria-label="Buscar nota" autocomplete="off">
+  <div id="chips"></div>
+</div>
+<div id="status" class="wait"><b></b><span id="stxt">Conectando…</span></div>
+<div id="toast"></div>
+<div id="help">arrastra para mover · rueda para zoom · clic en una estrella para leer</div>
+<aside id="panel" aria-live="polite">
+  <div id="phead"><button id="close" aria-label="Cerrar">×</button><div class="badges" id="pbadges"></div><h2 id="ptitle"></h2></div>
+  <div id="pbody"></div>
+</aside>
+<script>
+{
+// ---------------------------------------------------------------- config
+const DEF_REPO = "devmoraless/base_conocimiento", BRANCH = "main", DIR = "notas/";
+let REPO = DEF_REPO;
+const m = location.hostname.match(/^([\w-]+)\.github\.io$/);
+if (m && location.pathname.split("/")[1]) REPO = m[1] + "/" + location.pathname.split("/")[1];
+const LOCAL = /^(localhost|127\.0\.0\.1|\[::1\])$/.test(location.hostname) || location.protocol === "file:";
+const POLL = LOCAL ? 3000 : 60000;
+
+const TIPOS = {
+  proyecto:["#e6cf9a","proyecto"], contexto:["#c9a88a","contexto"], concepto:["#a9bfd0","concepto"],
+  ciencia:["#8fb3c9","ciencia"], principio:["#d8d6cf","principio"], sistema:["#8a9fc4","sistema"],
+  codigo:["#9fbfa4","código"], demo:["#c49aa8","demo"], idea:["#d4b2b8","idea"], maqueta:["#c9a27e","maqueta"],
+  recurso:["#9ea3ab","recurso"], propuesta:["#a99cc0","propuesta"], vision:["#b3b8d6","visión"],
+  pregunta:["#c98e8e","pregunta"], plan:["#c8c8c2","plan"], mensaje:["#cfb0bf","mensaje"]
+};
+const ESTADOS = {decidido:"#d8d6cf", probado:"#9fbfa4", pendiente:"#cfb37e", abierto:"#c98e8e", propuesta:"#a99cc0", referencia:"#6f7686"};
+const color = t => (TIPOS[t] || ["#cfd6e6"])[0];
+
+// ---------------------------------------------------------------- parsing
+const esc = s => String(s).replace(/[&<>"']/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+function parseNote(slug, text) {
+  const fm = {}; let body = text;
+  const mm = text.match(/^---\s*\n([\s\S]*?)\n---\s*\n?/);
+  if (mm) {
+    body = text.slice(mm[0].length);
+    mm[1].split("\n").forEach(l => {
+      const i = l.indexOf(":"); if (i < 0) return;
+      const k = l.slice(0, i).trim(); let v = l.slice(i + 1).trim();
+      if (/^\[.*\]$/.test(v)) v = v.slice(1, -1).split(",").map(s => s.trim()).filter(Boolean);
+      fm[k] = v;
+    });
+  }
+  const links = [...new Set([...body.matchAll(/\[\[([^\]|#]+)(?:[|#][^\]]*)?\]\]/g)].map(x => x[1].trim()))].filter(x => x !== slug);
+  return {slug, title: fm.titulo || slug, tipo: fm.tipo || "nota", estado: fm.estado || "", tags: fm.tags || [], body, links};
+}
+function inline(s) {
+  const codes = [];
+  s = s.replace(/`([^`]+)`/g, (_, c) => { codes.push(c); return "\u0000" + (codes.length - 1) + "\u0000"; });
+  s = esc(s)
+    .replace(/\[\[([^\]|#]+)(?:\|([^\]]+))?\]\]/g, (_, sl, lab) => {
+      sl = sl.trim(); const n = notes.get(sl);
+      return `<a class="wl${n ? "" : " ghost"}" data-go="${esc(sl)}">${esc(lab || (n ? n.title : sl))}</a>`;
+    })
+    .replace(/\[([^\]]+)\]\((https?:[^)\s]+)\)/g, '<a href="$2" target="_blank" rel="noopener">$1</a>')
+    .replace(/\*\*([^*]+)\*\*/g, "<strong>$1</strong>")
+    .replace(/(^|[^*])\*([^*\s][^*]*)\*/g, "$1<em>$2</em>");
+  return s.replace(/\u0000(\d+)\u0000/g, (_, i) => "<code>" + esc(codes[i]) + "</code>");
+}
+function md(src) {
+  const L = src.replace(/\r/g, "").split("\n"); let h = "", i = 0;
+  while (i < L.length) {
+    let l = L[i];
+    if (/^```/.test(l)) { let c = []; i++; while (i < L.length && !/^```/.test(L[i])) c.push(L[i++]); i++; h += "<pre><code>" + esc(c.join("\n")) + "</code></pre>"; continue; }
+    if (/^#{1,6}\s/.test(l)) { const n = l.match(/^#+/)[0].length; h += `<h${n}>${inline(l.replace(/^#+\s*/, ""))}</h${n}>`; i++; continue; }
+    if (/^\s*(---|\*\*\*)\s*$/.test(l)) { h += "<hr>"; i++; continue; }
+    if (/^\|/.test(l)) {
+      let rows = []; while (i < L.length && /^\|/.test(L[i])) rows.push(L[i++]);
+      rows = rows.filter(r => !/^\|[\s:|-]+\|?\s*$/.test(r)).map(r => r.replace(/^\||\|\s*$/g, "").split("|").map(c => inline(c.trim())));
+      h += "<table>" + rows.map((r, k) => "<tr>" + r.map(c => k ? `<td>${c}</td>` : `<th>${c}</th>`).join("") + "</tr>").join("") + "</table>"; continue;
+    }
+    if (/^>/.test(l)) { let q = []; while (i < L.length && /^>/.test(L[i])) q.push(L[i++].replace(/^>\s?/, "")); h += "<blockquote>" + inline(q.join(" ")) + "</blockquote>"; continue; }
+    if (/^\s*([-*]|\d+\.)\s/.test(l)) {
+      const ol = /^\s*\d+\./.test(l), it = [];
+      while (i < L.length && /^\s*([-*]|\d+\.)\s/.test(L[i])) it.push(L[i++].replace(/^\s*([-*]|\d+\.)\s/, ""));
+      h += (ol ? "<ol>" : "<ul>") + it.map(x => "<li>" + inline(x) + "</li>").join("") + (ol ? "</ol>" : "</ul>"); continue;
+    }
+    if (!l.trim()) { i++; continue; }
+    let p = []; while (i < L.length && L[i].trim() && !/^(#|```|\||>|\s*([-*]|\d+\.)\s)/.test(L[i])) p.push(L[i++]);
+    h += "<p>" + inline(p.join(" ")) + "</p>";
+  }
+  return h;
+}
+
+// ---------------------------------------------------------------- data
+const notes = new Map();
+let nodes = [], edges = [], degree = new Map(), firstLoad = true, lastSha = null, lastUpdate = 0;
+const pos = new Map();               // slug -> node object (persists positions across reloads)
+
+function rebuild(raw) {              // raw: {slug: text}
+  const added = [];
+  const prev = new Set(notes.keys());
+  notes.clear();
+  for (const s in raw) notes.set(s, parseNote(s, raw[s]));
+  for (const s of notes.keys()) if (!prev.has(s) && !firstLoad) added.push(s);
+  // ghost nodes for links to notes that don't exist yet
+  const all = new Map(notes);
+  for (const n of notes.values()) for (const l of n.links) if (!all.has(l)) all.set(l, {slug: l, title: l, tipo: "fantasma", estado: "", links: [], ghost: true, body: ""});
+  degree = new Map();
+  edges = [];
+  for (const n of notes.values()) for (const l of n.links) {
+    edges.push([n.slug, l]);
+    degree.set(n.slug, (degree.get(n.slug) || 0) + 1); degree.set(l, (degree.get(l) || 0) + 1);
+  }
+  const W = innerWidth, H = innerHeight;
+  nodes = [...all.values()].map((n, k) => {
+    let o = pos.get(n.slug);
+    if (!o) {
+      const a = k * 2.399, r = 60 + 22 * Math.sqrt(k);
+      const nb = n.links.map(l => pos.get(l)).find(Boolean);
+      o = {x: nb ? nb.x + (Math.random() - .5) * 80 : Math.cos(a) * r, y: nb ? nb.y + (Math.random() - .5) * 80 : Math.sin(a) * r, vx: 0, vy: 0, born: firstLoad ? 0 : performance.now()};
+      pos.set(n.slug, o);
+    }
+    o.n = n; return o;
+  });
+  for (const s of [...pos.keys()]) if (!all.has(s)) pos.delete(s);
+  alpha = 1;
+  buildChips();
+  if (added.length) toast("✦ " + (added.length === 1 ? "nota nueva: " + notes.get(added[0]).title : added.length + " notas nuevas"));
+  if (sel && notes.has(sel)) openNote(sel, true); else if (sel && !all.has(sel)) closeNote();
+  if (firstLoad) { firstLoad = false; if (location.hash.length > 1) setTimeout(() => openNote(decodeURIComponent(location.hash.slice(1))), 400); }
+}
+
+async function loadLocal() {
+  const r = await fetch("datos.json?t=" + Date.now(), {cache: "no-store"});
+  if (!r.ok) throw new Error("sin datos.json (corre build.py --serve)");
+  const d = await r.json();
+  if (d.version !== lastSha) { lastSha = d.version; rebuild(d.notas); }
+  return "local · " + notes.size + " notas";
+}
+const blobCache = new Map();
+async function loadGitHub() {
+  const api = "https://api.github.com/repos/" + REPO;
+  const c = await fetch(`${api}/commits/${BRANCH}`, {cache: "no-cache"});
+  if (c.status === 403) throw new Error("límite de la API de GitHub, reintento en un rato");
+  if (!c.ok) throw new Error("GitHub respondió " + c.status);
+  const cj = await c.json();
+  if (cj.sha !== lastSha) {
+    const t = await (await fetch(`${api}/git/trees/${cj.commit.tree.sha}?recursive=1`)).json();
+    const files = (t.tree || []).filter(f => f.type === "blob" && f.path.startsWith(DIR) && f.path.endsWith(".md"));
+    const raw = {};
+    await Promise.all(files.map(async f => {
+      if (!blobCache.has(f.sha)) {
+        const r = await fetch(`https://raw.githubusercontent.com/${REPO}/${cj.sha}/${f.path.split("/").map(encodeURIComponent).join("/")}`);
+        blobCache.set(f.sha, await r.text());
+      }
+      raw[f.path.slice(DIR.length, -3)] = blobCache.get(f.sha);
+    }));
+    lastSha = cj.sha; shaInfo = {sha: cj.sha.slice(0, 7), msg: cj.commit.message.split("\n")[0], when: cj.commit.committer.date};
+    rebuild(raw);
+  }
+  return "en vivo · " + notes.size + " notas · " + shaInfo.sha;
+}
+let shaInfo = {};
+async function tick() {
+  const st = document.getElementById("status"), tx = document.getElementById("stxt");
+  try {
+    const s = await (LOCAL ? loadLocal() : loadGitHub());
+    lastUpdate = Date.now(); st.className = ""; tx.textContent = s;
+    st.title = shaInfo.msg ? "último cambio: " + shaInfo.msg : "";
+  } catch (e) { st.className = notes.size ? "wait" : "err"; tx.textContent = e.message; }
+  setTimeout(tick, POLL);
+}
+
+// ---------------------------------------------------------------- filters / search
+const hidden = new Set();
+let query = "";
+function buildChips() {
+  const cnt = {};
+  for (const n of notes.values()) cnt[n.tipo] = (cnt[n.tipo] || 0) + 1;
+  const el = document.getElementById("chips");
+  el.innerHTML = Object.keys(cnt).sort((a, b) => cnt[b] - cnt[a]).map(t =>
+    `<button class="chip${hidden.has(t) ? " off" : ""}" data-t="${esc(t)}" style="color:${color(t)}"><i style="background:${color(t)}"></i><span style="color:var(--ink)">${esc((TIPOS[t] || [0, t])[1])} ${cnt[t]}</span></button>`).join("");
+}
+document.getElementById("chips").addEventListener("click", e => {
+  const b = e.target.closest(".chip"); if (!b) return;
+  const t = b.dataset.t; hidden.has(t) ? hidden.delete(t) : hidden.add(t); buildChips();
+});
+const search = document.getElementById("search");
+search.addEventListener("input", () => query = search.value.trim().toLowerCase());
+search.addEventListener("keydown", e => {
+  if (e.key === "Enter") { const f = nodes.find(o => matches(o.n) && !o.n.ghost); if (f) { openNote(f.n.slug); focusOn(f); } }
+});
+const matches = n => !query || (n.title + " " + n.slug + " " + (n.tags || []).join(" ") + " " + n.body).toLowerCase().includes(query);
+const visible = n => !hidden.has(n.tipo) && !(n.ghost && hidden.has("fantasma"));
+
+// ---------------------------------------------------------------- panel
+let sel = null;
+const panel = document.getElementById("panel");
+function openNote(slug, keep) {
+  const n = notes.get(slug) || (pos.get(slug) || {}).n; if (!n) return;
+  sel = slug;
+  if (!keep) history.replaceState(null, "", "#" + encodeURIComponent(slug));
+  const c = color(n.tipo);
+  document.getElementById("pbadges").innerHTML =
+    `<span class="badge" style="color:${c}">${esc((TIPOS[n.tipo] || [0, n.ghost ? "por escribir" : n.tipo])[1])}</span>` +
+    (n.estado ? `<span class="badge" style="color:${ESTADOS[n.estado] || "#ccc"}">${esc(n.estado)}</span>` : "") +
+    (n.tags || []).map(t => `<span class="badge" style="color:var(--dim)">#${esc(t)}</span>`).join("");
+  document.getElementById("ptitle").textContent = n.title;
+  const back = [...notes.values()].filter(x => x.links.includes(slug));
+  const btn = x => `<button data-go="${esc(x.slug)}" style="border-color:${color(x.tipo)}55">${esc(x.title)}</button>`;
+  const editUrl = n.ghost ? `https://github.com/${REPO}/new/${BRANCH}/${DIR}?filename=${encodeURIComponent(slug)}.md`
+                          : `https://github.com/${REPO}/edit/${BRANCH}/${DIR}${encodeURIComponent(slug)}.md`;
+  document.getElementById("pbody").innerHTML =
+    (n.ghost ? "<p>Esta nota todavía no existe: otras notas la enlazan. Créala para completar la constelación.</p>" : md(n.body)) +
+    (n.links.length ? `<div class="rel"><h4>enlaza a → ${n.links.length}</h4><div class="list">${n.links.map(l => btn(notes.get(l) || {slug: l, title: l + " (por escribir)", tipo: "fantasma"})).join("")}</div></div>` : "") +
+    (back.length ? `<div class="rel"><h4>← la mencionan ${back.length}</h4><div class="list">${back.map(btn).join("")}</div></div>` : "") +
+    `<a class="edit" href="${editUrl}" target="_blank" rel="noopener">${n.ghost ? "＋ crear" : "✎ editar"} en GitHub</a>`;
+  panel.classList.add("on");
+}
+function closeNote() { sel = null; panel.classList.remove("on"); history.replaceState(null, "", location.pathname + location.search); }
+document.getElementById("close").onclick = closeNote;
+panel.addEventListener("click", e => { const a = e.target.closest("[data-go]"); if (a) { const s = a.dataset.go; openNote(s); focusOn(pos.get(s)); } });
+addEventListener("hashchange", () => { const s = decodeURIComponent(location.hash.slice(1)); if (s && s !== sel) openNote(s); });
+addEventListener("keydown", e => {
+  if (e.key === "/" && document.activeElement !== search) { e.preventDefault(); search.focus(); }
+  if (e.key === "Escape") { if (document.activeElement === search) { search.value = ""; query = ""; search.blur(); } else closeNote(); }
+});
+let tt;
+function toast(t) { const el = document.getElementById("toast"); el.textContent = t; el.classList.add("on"); clearTimeout(tt); tt = setTimeout(() => el.classList.remove("on"), 4000); }
+
+// ---------------------------------------------------------------- canvas / view
+const cv = document.getElementById("c"), ctx = cv.getContext("2d");
+let DPR = 1, view = {x: 0, y: 0, k: innerWidth < 700 ? .55 : .8}, alpha = 1, hover = null;
+const RM = matchMedia("(prefers-reduced-motion: reduce)").matches;
+let stars = [];
+function resize() {
+  DPR = Math.min(devicePixelRatio || 1, 2);
+  cv.width = innerWidth * DPR; cv.height = innerHeight * DPR;
+  cv.style.width = innerWidth + "px"; cv.style.height = innerHeight + "px";
+  const N = Math.round(innerWidth * innerHeight / 1400), pal = ["#ffffff", "#f3f1ea", "#dfe6ee", "#c9d3e0", "#e8dcd6", "#d6d2e4"];
+  stars = Array.from({length: N}, () => ({x: Math.random() * innerWidth, y: Math.random() * innerHeight, r: Math.random() ** 3 * 2.2 + .3, c: pal[Math.random() * pal.length | 0], p: Math.random() * 6.28, s: .5 + Math.random() * 2, z: .2 + Math.random() * .8}));
+}
+addEventListener("resize", resize); resize();
+view.x = innerWidth / 2 - (innerWidth > 900 ? 60 : 0); view.y = innerHeight / 2 + 30;
+const toScreen = o => [o.x * view.k + view.x, o.y * view.k + view.y];
+const toWorld = (sx, sy) => [(sx - view.x) / view.k, (sy - view.y) / view.k];
+const radius = o => o.n.ghost ? 3.5 : 4 + Math.sqrt(degree.get(o.n.slug) || 0) * 2.2;
+function focusOn(o) { if (!o) return; const tx = innerWidth / 2 - (panel.classList.contains("on") && innerWidth > 900 ? 240 : 0), ty = innerHeight / 2; anim = {x: tx - o.x * view.k, y: ty - o.y * view.k, t: 0}; }
+let anim = null;
+
+function step() {
+  if (alpha < .005) return;
+  const N = nodes.length, idx = new Map(nodes.map((o, i) => [o.n.slug, i]));
+  for (let i = 0; i < N; i++) { const a = nodes[i];
+    for (let j = i + 1; j < N; j++) { const b = nodes[j];
+      let dx = b.x - a.x, dy = b.y - a.y, d2 = Math.max(dx * dx + dy * dy, 400);
+      if (d2 > 1000000) continue;
+      const f = 16000 / d2 * alpha, d = Math.sqrt(d2); dx /= d; dy /= d;
+      a.vx -= dx * f; a.vy -= dy * f; b.vx += dx * f; b.vy += dy * f;
+    }
+    a.vx -= a.x * .0025 * alpha; a.vy -= a.y * .0025 * alpha;
+  }
+  for (const [s, t] of edges) { const a = nodes[idx.get(s)], b = nodes[idx.get(t)]; if (!a || !b) continue;
+    const dx = b.x - a.x, dy = b.y - a.y, d = Math.sqrt(dx * dx + dy * dy) || 1, f = (d - 170) * .008 * alpha;
+    a.vx += dx / d * f; a.vy += dy / d * f; b.vx -= dx / d * f; b.vy -= dy / d * f;
+  }
+  for (const o of nodes) { if (o === dragNode) { o.vx = o.vy = 0; continue; } o.vx *= .82; o.vy *= .82; const sp = Math.hypot(o.vx, o.vy); if (sp > 30) { o.vx *= 30 / sp; o.vy *= 30 / sp; } o.x += o.vx; o.y += o.vy; }
+  alpha *= .992;
+}
+
+function roundRect(x, y, w, h, r) { ctx.beginPath(); ctx.moveTo(x + r, y); ctx.arcTo(x + w, y, x + w, y + h, r); ctx.arcTo(x + w, y + h, x, y + h, r); ctx.arcTo(x, y + h, x, y, r); ctx.arcTo(x, y, x + w, y, r); ctx.closePath(); }
+
+function draw(now) {
+  if (anim) { anim.t += .08; view.x += (anim.x - view.x) * .15; view.y += (anim.y - view.y) * .15; if (anim.t > 3) anim = null; }
+  step();
+  ctx.setTransform(DPR, 0, 0, DPR, 0, 0);
+  ctx.fillStyle = "#07080c"; ctx.fillRect(0, 0, innerWidth, innerHeight);
+  // nebula
+  const g = ctx.createRadialGradient(view.x, view.y, 0, view.x, view.y, Math.max(innerWidth, innerHeight) * .7);
+  g.addColorStop(0, "rgba(70,80,110,.10)"); g.addColorStop(.5, "rgba(50,50,70,.05)"); g.addColorStop(1, "rgba(0,0,0,0)");
+  ctx.fillStyle = g; ctx.fillRect(0, 0, innerWidth, innerHeight);
+  // starfield with parallax + twinkle
+  const t = RM ? 0 : now / 1000;
+  for (const s of stars) {
+    const x = ((s.x + view.x * s.z * .15) % innerWidth + innerWidth) % innerWidth, y = ((s.y + view.y * s.z * .15) % innerHeight + innerHeight) % innerHeight;
+    ctx.globalAlpha = .25 + .5 * (.5 + .5 * Math.sin(t * s.s + s.p)) * s.z;
+    ctx.fillStyle = s.c; ctx.beginPath(); ctx.arc(x, y, s.r, 0, 6.283); ctx.fill();
+  }
+  ctx.globalAlpha = 1;
+
+  const focus = hover || (sel && pos.get(sel)) || null;
+  const nbr = new Set(); if (focus) { nbr.add(focus.n.slug); for (const [a, b] of edges) { if (a === focus.n.slug) nbr.add(b); if (b === focus.n.slug) nbr.add(a); } }
+  const shown = o => visible(o.n) && matches(o.n);
+
+  // edges
+  for (const [s, tg] of edges) {
+    const a = pos.get(s), b = pos.get(tg); if (!a || !b || !visible(a.n) || !visible(b.n)) continue;
+    const hot = focus && (s === focus.n.slug || tg === focus.n.slug);
+    const [x1, y1] = toScreen(a), [x2, y2] = toScreen(b);
+    ctx.strokeStyle = hot ? "rgba(230,232,236,.75)" : (focus || query) ? "rgba(200,210,225,.05)" : "rgba(200,210,225,.16)";
+    ctx.lineWidth = hot ? 1.4 : .8;
+    if (b.n.ghost) ctx.setLineDash([3, 4]);
+    ctx.beginPath(); ctx.moveTo(x1, y1); ctx.lineTo(x2, y2); ctx.stroke(); ctx.setLineDash([]);
+    if (hot && !RM) { // pulse travelling along the link
+      const p = (now / 1400) % 1, px = x1 + (x2 - x1) * p, py = y1 + (y2 - y1) * p;
+      ctx.fillStyle = "#e6e8ec"; ctx.beginPath(); ctx.arc(px, py, 1.8, 0, 6.283); ctx.fill();
+    }
+  }
+  // nodes
+  ctx.textBaseline = "middle";
+  for (const o of nodes) {
+    if (!visible(o.n)) continue;
+    const [x, y] = toScreen(o); if (x < -80 || y < -80 || x > innerWidth + 80 || y > innerHeight + 80) continue;
+    const dim = (focus && !nbr.has(o.n.slug)) || !shown(o);
+    const c = o.n.ghost ? "#6c7590" : color(o.n.tipo), r = radius(o) * Math.max(.7, Math.min(view.k, 1.6));
+    const fresh = o.born && now - o.born < 6000 ? 1 - (now - o.born) / 6000 : 0;
+    ctx.globalAlpha = dim ? .18 : 1;
+    const gr = r * (2.6 + fresh * 5), glow = ctx.createRadialGradient(x, y, 0, x, y, gr);
+    glow.addColorStop(0, c + "55"); glow.addColorStop(.4, c + "1a"); glow.addColorStop(1, c + "00");
+    ctx.fillStyle = glow; ctx.beginPath(); ctx.arc(x, y, gr, 0, 6.283); ctx.fill();
+    ctx.fillStyle = c; ctx.beginPath(); ctx.arc(x, y, r * .8, 0, 6.283); ctx.fill();
+    ctx.fillStyle = o.n.ghost ? "#07080c" : "#f4f2ec"; ctx.beginPath(); ctx.arc(x, y, r * .4, 0, 6.283); ctx.fill();
+    if (o.n.ghost) { ctx.strokeStyle = c; ctx.setLineDash([2, 2]); ctx.beginPath(); ctx.arc(x, y, r, 0, 6.283); ctx.stroke(); ctx.setLineDash([]); }
+    if (o.n.estado && ESTADOS[o.n.estado] && !o.n.ghost) { ctx.strokeStyle = ESTADOS[o.n.estado]; ctx.lineWidth = 1.2; ctx.beginPath(); ctx.arc(x, y, r + 3, 0, 6.283); ctx.stroke(); }
+    if (sel === o.n.slug) { ctx.strokeStyle = "#fff"; ctx.lineWidth = 1.5; ctx.beginPath(); ctx.arc(x, y, r + 8 + Math.sin(now / 300) * 2, 0, 6.283); ctx.stroke(); }
+    // label box (network-map style)
+    const deg = degree.get(o.n.slug) || 0;
+    const showLabel = !dim && (view.k > 1.35 || deg >= 14 || nbr.has(o.n.slug) || (query && shown(o)));
+    if (showLabel) {
+      const title = o.n.title.length > 30 ? o.n.title.slice(0, 29) + "…" : o.n.title;
+      ctx.font = "600 11px 'JetBrains Mono', monospace"; const w1 = ctx.measureText(title).width;
+      ctx.font = "10px 'JetBrains Mono', monospace"; const sub = deg + " enlaces", w2 = ctx.measureText(sub).width;
+      const w = Math.max(w1, w2) + 16, h = 34, bx = x - w / 2, by = y + r + 8;
+      ctx.fillStyle = "rgba(16,19,26,.82)"; roundRect(bx, by, w, h, 5); ctx.fill();
+      ctx.strokeStyle = (focus && nbr.has(o.n.slug)) ? c : "rgba(200,210,225,.2)"; ctx.lineWidth = 1; ctx.stroke();
+      ctx.textAlign = "center";
+      ctx.fillStyle = "#e4e6ea"; ctx.font = "600 11px 'JetBrains Mono', monospace"; ctx.fillText(title, x, by + 12);
+      ctx.fillStyle = c; ctx.font = "10px 'JetBrains Mono', monospace"; ctx.fillText(o.n.ghost ? "por escribir" : sub, x, by + 25);
+    }
+  }
+  ctx.globalAlpha = 1;
+  requestAnimationFrame(draw);
+}
+
+// ---------------------------------------------------------------- interaction
+let dragNode = null, panning = null, moved = 0;
+function pick(sx, sy) {
+  let best = null, bd = 1e9;
+  for (const o of nodes) { if (!visible(o.n)) continue; const [x, y] = toScreen(o), d = Math.hypot(x - sx, y - sy); if (d < Math.max(14, radius(o) + 6) && d < bd) { bd = d; best = o; } }
+  return best;
+}
+cv.addEventListener("pointerdown", e => {
+  cv.setPointerCapture(e.pointerId); moved = 0;
+  const o = pick(e.clientX, e.clientY);
+  if (o) dragNode = o; else panning = {x: e.clientX - view.x, y: e.clientY - view.y};
+  cv.classList.add("drag"); anim = null;
+});
+cv.addEventListener("pointermove", e => {
+  if (dragNode) { const [wx, wy] = toWorld(e.clientX, e.clientY); dragNode.x = wx; dragNode.y = wy; alpha = Math.max(alpha, .3); moved++; }
+  else if (panning) { view.x = e.clientX - panning.x; view.y = e.clientY - panning.y; moved++; }
+  else { hover = pick(e.clientX, e.clientY); cv.style.cursor = hover ? "pointer" : "grab"; }
+});
+cv.addEventListener("pointerup", e => {
+  cv.classList.remove("drag");
+  if (moved < 4) { const o = pick(e.clientX, e.clientY); if (o) openNote(o.n.slug); else if (panel.classList.contains("on")) closeNote(); }
+  dragNode = null; panning = null;
+});
+cv.addEventListener("pointerleave", () => hover = null);
+cv.addEventListener("wheel", e => {
+  e.preventDefault(); const f = Math.exp(-e.deltaY * .0015), k = Math.min(4, Math.max(.25, view.k * f));
+  view.x = e.clientX - (e.clientX - view.x) * k / view.k; view.y = e.clientY - (e.clientY - view.y) * k / view.k; view.k = k;
+}, {passive: false});
+
+requestAnimationFrame(draw);
+tick();
+}
+</script>
+</body>
+</html>

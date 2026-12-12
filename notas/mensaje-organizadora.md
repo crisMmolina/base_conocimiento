@@ -1,7 +1,9 @@
-# Mensajes aprobados
-
-## Pulso Urbano (para organizadora)
-
+---
+titulo: Mensaje aprobado para organizadora
+tipo: mensaje
+estado: decidido
+tags: [mensaje, redes]
+---
 **🏢 Pulso Urbano**
 
 Después del 19S, miles de edificios en la CDMX esperaron **días** a que un ingeniero los revisara. Nadie sabía cuáles estaban en peligro.
@@ -14,5 +16,4 @@ La visión: conectarlo a las **cámaras que la ciudad ya tiene** para que, minut
 
 Vamos a mostrarlo **funcionando en vivo**: dañamos un edificio a escala frente a ustedes y lo ven ponerse en rojo en el mapa. 🔴
 
-## Prompt para imagen de la demo (Gemini)
-Imagen realista de una demostración tecnológica sobre una mesa, estilo stand de feria de innovación, iluminación limpia y moderna. Sobre la mesa hay dos pequeñas maquetas de edificios hechas a mano, estructuras abiertas de varios pisos, como esqueletos de edificios. Frente a ellas, una cámara pequeña en un tripié las está grabando, conectada a una pequeña computadora. La idea: la cámara mide cómo vibran los edificios para detectar si están dañados después de un sismo. A un lado, una pantalla muestra un mapa de la Ciudad de México con edificios marcados en verde, amarillo y rojo, donde los rojos son los edificios en peligro que deben revisarse primero. Ambiente profesional, tecnológico y claro, que transmita seguridad y prevención ante sismos.
+Ver también [[prompt-imagen-demo]] y [[pulso-urbano]].

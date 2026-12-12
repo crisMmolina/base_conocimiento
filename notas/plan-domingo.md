@@ -1,0 +1,19 @@
+---
+titulo: Plan hacia el domingo
+tipo: plan
+estado: propuesta
+tags: [plan, equipo, calendario]
+---
+| Día | Qué |
+|---|---|
+| **Viernes** | Nodo Jetson (seguimiento + compensación + FFT + vista en vivo). Compra y armado de la maqueta. Primera prueba sano vs dañado. |
+| **Sábado** | Validación con phyphox. Plataforma web (mapa, ficha, informe de Claude). Medición de campo (plan B). Slides y guion. |
+| **Domingo** | Ensayos completos, plan B grabado (video de la demo por si algo falla). |
+
+## Equipo (5) — propuesta de roles
+1. **Maqueta (2):** compra, armado, calibración de frecuencia, validación con phyphox → [[maqueta-edificio]], [[validacion-phyphox]].
+2. **Jetson (1):** cámara, seguimiento, compensación, FFT, envío a Supabase, vista en vivo → [[codigo-node-py]].
+3. **Plataforma (1):** Supabase, mapa, fichas, Edge Function con Claude, informe → [[plataforma-web]].
+4. **Narrativa (1):** slides, guion, datos del 19S, propuesta al gobierno, ensayos → [[demo-guion]].
+
+Sin confirmar: [[pregunta-equipo]]. Plan B: [[demo-plan-b]].
