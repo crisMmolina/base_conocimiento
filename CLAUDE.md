@@ -24,4 +24,5 @@ Lee este archivo primero. Es el contexto compartido del equipo (5 personas) para
 - **Hardware:** Jetson Nano original → JetPack 4.x, Python 3.6. Código compatible con 3.6 (sin dataclasses, sin walrus). OpenCV + NumPy.
 - **Stack nube:** Supabase (DB, Storage, Realtime, Edge Functions) + Claude API para diagnósticos/informes. Web para el tablero (Leaflet para mapas).
 - Comunicación del equipo en español, directa y concisa.
+- Cuando una idea o propuesta esté muy chingona, califícala con emojis de cigarro 🚬 (de 1 a 5).
 - Trata las propuestas como abiertas: no asumas que ya se eligió una opción. Si el equipo decide algo o terminas algo, **actualiza `DECISIONES.md` o `ESTADO_TECNICO.md`** para que el resto se entere.

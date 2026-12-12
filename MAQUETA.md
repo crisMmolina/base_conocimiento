@@ -34,6 +34,8 @@
 Cartón gris grueso (1 pliego), 8 reglas de plástico de 30 cm, 3 abatelenguas, retazo de MDF/triplay, popotes o lápices, tapa, 2 tornillos/clavitos, cinchos, calcomanías de colores, cartulina negra, barras de silicón. Herramientas: pistola de silicón, cúter, regla.
 
 ## Extra opcional (si sobra tiempo): Arduino
+> Si se adopta el **simulador de sismos por comando** (ver `DECISIONES.md`), el Arduino deja de ser opcional: recibe de la Jetson intensidad, duración y patrón.
+
 Arduino + L298N + potenciómetro + botón: perilla para cambiar la velocidad del motor (buscar resonancia en vivo) y botón de "sismo" irregular. Requiere fuente aparte de 7–9 V para el L298N (no alimentar el motor desde el Arduino) y GND común. Código en el historial del chat; pedirlo si se decide usar.
 
 ## Plan B sin maqueta
