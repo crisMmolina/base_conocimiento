@@ -4,7 +4,7 @@ tipo: plan
 estado: pendiente
 tags: [prototipo, avance]
 ---
-Qué tenemos y qué falta, a nivel de idea (los detalles técnicos viven en la carpeta `codigo/`, no en esta base).
+Qué tenemos y qué falta, a nivel de idea.
 
 ## Ya funciona
 - **Compensación del movimiento de la cámara**, probada en simulación: con la cámara moviéndose más que el edificio, la medición sin compensar marca la frecuencia de la cámara (1.3 Hz) y la compensada recupera la del edificio (4.2 Hz). Ver [[camara-tiembla]].
