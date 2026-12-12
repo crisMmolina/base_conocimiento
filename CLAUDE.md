@@ -30,6 +30,8 @@ tags: [maqueta, motor]
 - `codigo/`: código de referencia. `interfaz/`: el mapa visual de las notas.
 
 ## Interfaz (mapa estelar)
+**En vivo:** https://crismmolina.github.io/base_conocimiento/interfaz/ (enlace directo a una nota: `…/interfaz/#slug`). Está hospedada en GitHub Pages del fork `crisMmolina/base_conocimiento`, porque el repo principal no tiene Pages activado; las notas siempre se leen del repo principal. Si cambias `interfaz/index.html`, sincroniza el fork (`gh repo sync crisMmolina/base_conocimiento`) o pídele a devmoraless que active Pages en el principal.
+
 `interfaz/index.html` es una página estática que dibuja las notas como constelación (canvas, sin dependencias). En GitHub lee `notas/` **en vivo** del repo `devmoraless/base_conocimiento` (API de GitHub + raw) y revisa cada 60 s: cada push aparece solo, sin build ni redespliegue. En localhost lee `datos.json` que genera `build.py --serve` y revisa cada 3 s. El parseo de frontmatter, enlaces y markdown está en el JS de la página; `build.py` solo sirve y valida.
 
 ## Reglas para trabajar (todos los Claudes)
